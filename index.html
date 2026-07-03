@@ -1,0 +1,275 @@
+<html>
+<head>
+    <title>My Website</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, rgba(142, 211, 255, 0.25), transparent 30%),
+                        linear-gradient(135deg, #0f2b54 0%, #264672 45%, #192b4f 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #f4f9ff;
+        }
+
+        header {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(18, 33, 65, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 32px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(18px);
+            padding: 28px 26px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(85, 190, 255, 0.18), transparent 30%),
+                        radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.08), transparent 20%);
+            pointer-events: none;
+        }
+
+        h1 {
+            margin: 0 0 22px;
+            background: linear-gradient(135deg, #6dd5fa 0%, #2284d4 90%);
+            color: #fff;
+            padding: 18px 16px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 1.7rem;
+            box-shadow: inset 0 -4px 18px rgba(0, 0, 0, 0.18);
+            letter-spacing: 0.03em;
+        }
+
+        #display {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 24px;
+            padding: 24px 20px;
+            margin: 0 auto 24px;
+            width: 90%;
+            text-align: right;
+            font-size: 2.4rem;
+            min-height: 80px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #f8fbff;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 40px rgba(0, 0, 0, 0.16);
+            transition: background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #button-container {
+            display: grid;
+            gap: 14px;
+        }
+
+        #button-container > div {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        #button-container button {
+            width: 100%;
+            min-height: 70px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 18px;
+            cursor: pointer;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 18px 32px rgba(0, 0, 0, 0.22);
+            backdrop-filter: blur(6px);
+            transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #button-container button::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.2), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.18s ease;
+        }
+
+        #button-container button:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.16);
+            box-shadow: 0 20px 36px rgba(0, 0, 0, 0.26);
+        }
+
+        #button-container button:hover::before {
+            opacity: 1;
+        }
+
+        #button-container button:active {
+            transform: translateY(1px);
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        #button-container button:focus-visible {
+            outline: 2px solid rgba(109, 213, 250, 0.5);
+            outline-offset: 3px;
+        }
+
+        #button-container .wide-button {
+            grid-column: 1 / -1;
+            min-height: 60px;
+            background: linear-gradient(145deg, #ff6371, #ff9d65);
+            box-shadow: 0 18px 36px rgba(255, 99, 113, 0.2);
+        }
+
+        button[onclick*="="] {
+            background: linear-gradient(145deg, #1abc9c, #16a085);
+        }
+
+        button[onclick*="+"] ,
+        button[onclick*="-"] ,
+        button[onclick*="x"] ,
+        button[onclick*="/"] {
+            background: linear-gradient(145deg, #ff9a3c, #ff5e62);
+        }
+
+        button[onclick*="0"],
+        button[onclick*="1"],
+        button[onclick*="2"],
+        button[onclick*="3"],
+        button[onclick*="4"],
+        button[onclick*="5"],
+        button[onclick*="6"],
+        button[onclick*="7"],
+        button[onclick*="8"],
+        button[onclick*="9"],
+        button[onclick*="."] {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.1));
+            color: #f1f7ff;
+        }
+    </style>
+
+</head>
+<body>
+    <header>
+        <h1>Welcome to My Calculator</h1>
+
+        <br>
+
+        <div id="display">0</div>
+
+        <div id ="button-container">
+
+            <div>
+                <button onclick="buttonClick('1')">1</button>
+                <button onclick="buttonClick('2')">2</button>
+                <button onclick="buttonClick('3')">3</button>
+                <button onclick="buttonClick('+')">+</button>
+            </div>
+            
+            <div>
+                <button onclick="buttonClick('4')">4</button>
+                <button onclick="buttonClick('5')">5</button>
+                <button onclick="buttonClick('6')">6</button>
+                <button onclick="buttonClick('-')">-</button>
+            </div>
+
+            <div>
+                <button onclick="buttonClick('7')">7</button>
+                <button onclick="buttonClick('8')">8</button>
+                <button onclick="buttonClick('9')">9</button>
+                <button onclick="buttonClick('x')">x</button>
+            </div>
+
+            <div>
+                <button onclick="buttonClick('0')">0</button>
+                <button onclick="buttonClick('.')">.</button>
+                <button onclick="buttonClick('=')">=</button>
+                <button onclick="buttonClick('/')">/</button>
+            </div>
+
+            <div>
+                <button onclick="clearAll()" style="grid-column: span 2;">C</button>
+                <button onclick="deleteLastChar()" class="wide-button" style="grid-column: span 2;">Delete</button>
+            </div>
+
+        </div>
+
+        <script>
+            const display = document.getElementById('display');
+            let expression = '';
+
+            function buttonClick(value) {
+                if (value === '=') {
+                    // Validate expression to contain only allowed characters
+                    const safeExpr = expression.replace(/x/g, '*');
+                    if (!/^[0-9.+\-*/() ]+$/.test(safeExpr)) {
+                        expression = 'Error';
+                    } else {
+                        try {
+                            // evaluate validated expression
+                            // eslint-disable-next-line no-eval
+                            const result = eval(safeExpr);
+                            expression = String(result);
+                        } catch (e) {
+                            expression = 'Error';
+                        }
+                    }
+                } else {
+                    if (expression === '0' || expression === 'Error') {
+                        expression = '';
+                    }
+                    // prevent multiple dots in the same number
+                    if (value === '.') {
+                        const parts = expression.split(/[-+*/]/);
+                        const last = parts[parts.length - 1] || '';
+                        if (last.includes('.')) return display.textContent = expression || '0';
+                    }
+                    // prevent starting with an operator except minus
+                    if (/^[+*/]/.test(value) && expression === '') return;
+
+                    expression += value;
+                }
+                display.textContent = expression || '0';
+            }
+
+            function clearAll() {
+                expression = '';
+                display.textContent = '0';
+            }
+
+            function deleteLastChar() {
+                expression = expression.slice(0, -1);
+                display.textContent = expression || '0';
+            }
+
+            // keyboard support
+            window.addEventListener('keydown', (e) => {
+                const key = e.key;
+                if ((/^[0-9]$/.test(key)) || ['+', '-', '*', '/', '.', '(', ')'].includes(key)) {
+                    e.preventDefault();
+                    buttonClick(key === '*' ? 'x' : key);
+                } else if (key === 'Enter') {
+                    e.preventDefault();
+                    buttonClick('=');
+                } else if (key === 'Backspace') {
+                    e.preventDefault();
+                    deleteLastChar();
+                } else if (key.toLowerCase() === 'c') {
+                    e.preventDefault();
+                    clearAll();
+                }
+            });
+        </script>
+    </header>
